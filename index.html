@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>NOIR — Maison de Parfum</title>
+<meta name="description" content="NOIR — a luxury perfume house concept. Oud, amber and smoked vanilla, composed in small batches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#100e0b; --panel:#161310; --panel2:#1d1913;
+  --gold:#c9a35c; --gold2:#e8d5ae; --gold-dim:#8a7142;
+  --cream:#f3ead9; --muted:#b3a68d; --faint:#7d7260;
+  --line:rgba(201,163,92,.22); --line-soft:rgba(243,234,217,.09);
+  --serif:"Marcellus",Georgia,serif; --italic:"Cormorant Garamond",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.6;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--gold);color:#14100a}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;min-height:2.25rem}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.section{padding:clamp(72px,11vw,140px) 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:clamp(36px,6vw,64px)}
+.sec-head h2{font-size:clamp(38px,6vw,68px);margin:16px 0 14px}
+.sec-head h2 em{font-family:var(--italic);font-style:italic;color:var(--gold2)}
+.sec-head p{color:var(--muted);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:999px;
+  border:1px solid var(--gold);background:linear-gradient(135deg,#dcbc7d,#b98f45);color:#171208;
+  font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  transition:transform .25s,box-shadow .25s,background .25s;min-height:52px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,163,92,.28)}
+.btn.ghost{background:transparent;color:var(--gold2);border-color:rgba(201,163,92,.5)}
+.btn.ghost:hover{background:rgba(201,163,92,.1);box-shadow:none}
+.btn.small{padding:11px 22px;min-height:44px;font-size:12.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:rgba(7,6,5,.45);backdrop-filter:blur(3px);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:18px;transition:opacity .4s,visibility .4s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .l-word{font-family:var(--serif);font-size:clamp(44px,9vw,84px);letter-spacing:.34em;text-indent:.34em;color:var(--cream)}
+#loader .l-word span{color:var(--gold)}
+#loader .l-bar{width:min(260px,60vw);height:1px;background:rgba(201,163,92,.25);overflow:hidden}
+#loader .l-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+#loader .l-pct{font-size:11px;letter-spacing:.4em;color:var(--faint)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:90;background:linear-gradient(180deg,rgba(7,6,5,.62),transparent);transition:background .4s,border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(10,9,8,.82);backdrop-filter:blur(14px);border-color:var(--line-soft)}
+.nav-in{max-width:1340px;margin:0 auto;padding:0 clamp(18px,4vw,44px);height:72px;display:flex;align-items:center;gap:28px}
+.logo{font-family:var(--serif);font-size:27px;letter-spacing:.34em;text-decoration:none;color:var(--cream)}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:30px;margin-left:auto}
+.nav-links a{text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);padding:10px 2px;transition:color .25s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-actions{display:flex;align-items:center;gap:12px;margin-left:8px}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(22,19,16,.6);color:var(--gold2);display:grid;place-items:center;transition:border-color .25s,background .25s}
+.icon-btn:hover{border-color:var(--gold);background:rgba(201,163,92,.12)}
+.icon-btn svg{width:20px;height:20px}
+#cartCount{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  background:var(--gold);color:#171208;font-size:11px;font-weight:800;display:grid;place-items:center;
+  transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+#cartCount.show{transform:scale(1)}
+#menuBtn{display:none}
+@media(max-width:900px){
+  .nav-links{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:rgba(12,10,8,.97);
+    backdrop-filter:blur(16px);padding:10px 24px 22px;border-bottom:1px solid var(--line);
+    transform:translateY(-115%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+  .nav-links.open{transform:none}
+  .nav-links a{padding:16px 2px;border-bottom:1px solid var(--line-soft);font-size:14px}
+  #menuBtn{display:grid}
+  .nav-book{display:none}
+}
+
+/* ---------- hero (pinned) ---------- */
+#heroPin{height:235vh;position:relative}
+.hero-sticky{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#070605}
+.hero-media{position:absolute;inset:0;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(7,6,5,.55),transparent 26%,transparent 55%,rgba(7,6,5,.88) 96%),
+  radial-gradient(ellipse 90% 70% at 50% 45%,transparent 40%,rgba(7,6,5,.55))}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hud{position:absolute;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(232,213,174,.75);
+  font-weight:700;z-index:5;white-space:nowrap}
+.hud.tl{top:96px;left:clamp(20px,4vw,48px)}
+.hud.tr{top:96px;right:clamp(20px,4vw,48px);text-align:right}
+.hud.bl{bottom:34px;left:clamp(20px,4vw,48px)}
+.hud.br{bottom:34px;right:112px;text-align:right}
+.hud b{color:var(--gold);font-weight:800}
+@media(max-width:700px){.hud.tr,.hud.br{display:none}.hud.tl{top:88px}.hud.bl{bottom:96px}}
+.hero-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:4;pointer-events:none;padding-bottom:13vh}
+.hero-title .half{font-family:var(--serif);font-size:clamp(84px,19vw,300px);letter-spacing:.06em;line-height:1;
+  color:var(--cream);text-shadow:0 20px 70px rgba(0,0,0,.65);will-change:transform,opacity}
+.hero-title .half.r{color:transparent;-webkit-text-stroke:1.5px rgba(232,213,174,.85)}
+.hero-sub{position:absolute;right:clamp(24px,6vw,96px);top:calc(50% + clamp(64px,11vw,168px));text-align:right;z-index:4;pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+.hero-sub .it{font-family:var(--italic);font-style:italic;font-size:clamp(20px,3.4vw,32px);color:var(--gold2)}
+.hero-sub .sm{margin-top:8px;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero-panel{position:absolute;z-index:6;left:clamp(20px,5vw,64px);bottom:clamp(56px,8vh,84px);max-width:580px;
+  text-shadow:0 2px 26px rgba(0,0,0,.75)}
+.hero-panel h2{font-size:clamp(36px,5.6vw,62px);margin:12px 0 10px}
+.hero-panel h2 em{font-family:var(--italic);font-style:italic;color:var(--gold2)}
+.hero-panel p{color:var(--muted);font-size:16.5px;max-width:440px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;align-items:center}
+@media(min-width:701px){.hero-cta{flex-wrap:nowrap}.hero-cta .btn{white-space:nowrap}}
+.hero-price{font-family:var(--serif);font-size:30px;color:var(--gold2);margin-left:10px}
+.hero-price small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--faint);text-transform:uppercase}
+.scroll-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:6;text-align:center;
+  font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.scroll-cue i{display:block;width:1px;height:44px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);
+  animation:cue 1.9s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@media(max-width:700px){
+  #heroPin{height:150vh}
+  .hero-media{inset:0;height:100%}
+  .hero-media video{object-position:50% 34%}
+  .hero-media{transform-origin:50% 34%;
+    -webkit-mask-image:radial-gradient(ellipse 96% 90% at 50% 42%,#000 74%,transparent 100%);
+            mask-image:radial-gradient(ellipse 96% 90% at 50% 42%,#000 74%,transparent 100%)}
+  .hero-media img{object-position:center 34%}
+  .hero-shade{background:linear-gradient(180deg,rgba(7,6,5,.52),transparent 22%,transparent 46%,rgba(7,6,5,.86) 82%,#070605 100%)}
+  .hero-title{align-items:flex-start;padding-top:37svh}
+  .hero-title .half{font-size:23vw}
+  .hero-sub{display:none}
+  .scroll-cue{display:none}
+  .hud.bl{display:none}
+  .hero-panel{right:20px;bottom:100px;max-width:none}
+  .hero-panel h2{font-size:40px}
+  .hero-panel p{display:none}
+  .hero-cta{margin-top:16px;gap:16px}
+  .hero-panel .btn.ghost{display:none}
+  .hero-price{font-size:25px}
+  .hero-price small{letter-spacing:.16em}
+  .hero-panel{padding-right:72px}
+  .hero-title{padding-bottom:0}
+}
+
+/* ---------- hero cinematic layers ---------- */
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  filter:saturate(1.08) contrast(1.05) brightness(1.02)}
+.hero-halo{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 46% 52% at 56% 42%,rgba(255,196,110,.34),rgba(201,140,60,.12) 45%,transparent 72%);
+  animation:haloPulse 7s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{opacity:.75}50%{opacity:1}}
+.hero-mist{position:absolute;z-index:2;pointer-events:none;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(232,213,174,.16),rgba(232,213,174,.05) 45%,transparent 72%)}
+.hero-mist.m1{width:62vw;height:34vh;left:-14vw;bottom:6vh;animation:mistDrift 17s ease-in-out infinite alternate}
+.hero-mist.m2{width:48vw;height:28vh;right:-12vw;top:16vh;animation:mistDrift 23s ease-in-out infinite alternate-reverse}
+@keyframes mistDrift{from{transform:translateX(0) translateY(0)}to{transform:translateX(9vw) translateY(-3vh)}}
+.hero-sheen{position:absolute;left:0;right:0;bottom:0;height:26%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(255,205,130,.10) 55%,rgba(0,0,0,.55));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.hero-grain{position:absolute;inset:-40px;z-index:7;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+@keyframes grainShift{0%{transform:translate(0,0)}33%{transform:translate(-18px,10px)}66%{transform:translate(14px,-12px)}100%{transform:translate(0,0)}}
+.hero-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 105% 92% at 50% 44%,transparent 52%,rgba(4,3,2,.62) 100%)}
+.ing{position:absolute;z-index:5;pointer-events:none;will-change:transform;
+  filter:drop-shadow(0 24px 34px rgba(0,0,0,.55)) saturate(1.06)}
+.ing-oud{width:clamp(150px,17vw,245px);left:1vw;top:19vh}
+.ing-rose{width:clamp(130px,15vw,215px);right:2vw;top:17vh}
+.ing-amber{width:clamp(115px,13vw,190px);right:9vw;bottom:4.5vh}
+@media(max-width:700px){
+  .ing-oud{width:112px;left:-24px;top:17vh;bottom:auto;opacity:.95}
+  .ing-rose{width:108px;right:-16px;top:13vh;opacity:.97}
+  .ing-amber{width:86px;right:3vw;bottom:36vh;opacity:.95}
+}
+.hero-title{opacity:.34}
+.hero-title .half{text-shadow:0 18px 60px rgba(0,0,0,.45)}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.mq-track{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{font-family:var(--serif);font-size:19px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--muted);padding:0 26px;white-space:nowrap}
+.mq-track span b{color:var(--gold);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+/* ---------- 3D stage ---------- */
+#stage{background:radial-gradient(ellipse 80% 60% at 50% 0%,#1c1710,var(--bg) 70%)}
+.stage-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,80px);align-items:center}
+@media(max-width:920px){.stage-grid{grid-template-columns:1fr}}
+.stage-box{position:relative;border:1px solid var(--line);border-radius:28px;overflow:hidden;
+  background:radial-gradient(circle at 50% 38%,#2a2114,#0d0b09 72%);aspect-ratio:4/4.4;max-height:640px;width:100%}
+@media(max-width:920px){.stage-box{aspect-ratio:4/4.1}}
+.stage-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s;touch-action:pan-y;cursor:grab}
+#gl.live{opacity:1}
+#spin,#spinB{position:absolute;inset:0;width:100%;height:100%;
+  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#spin{transition:opacity .8s}
+#spinB{opacity:0;pointer-events:none}
+#spin:active{cursor:grabbing}
+#spin.gone,#spinB.gone{opacity:0!important}
+.stage-tag,.stage-hint,#glStatus{pointer-events:none}
+#gl{z-index:1}
+#gl:active{cursor:grabbing}
+.stage-tag{position:absolute;top:18px;left:18px;z-index:3;font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+  font-weight:800;color:var(--gold2);background:rgba(10,9,8,.55);border:1px solid var(--line);
+  padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.stage-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;
+  font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:700;
+  background:rgba(10,9,8,.5);padding:8px 16px;border-radius:999px;border:1px solid var(--line-soft)}
+#glStatus{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);z-index:3;font-size:11px;
+  letter-spacing:.18em;color:var(--gold2);text-transform:uppercase;font-weight:700;white-space:nowrap}
+.stage-copy h2{font-size:clamp(36px,5.4vw,60px);margin:16px 0 14px}
+.stage-copy h2 em{font-family:var(--italic);font-style:italic;color:var(--gold2)}
+.stage-copy>p{color:var(--muted);font-size:17px;max-width:520px}
+.finish-row{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 8px}
+.finish{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:none;color:var(--muted);
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:6px}
+.finish i{width:44px;height:44px;border-radius:50%;border:2px solid transparent;transition:transform .25s,border-color .25s;display:block}
+.finish:hover i{transform:scale(1.1)}
+.finish.on{color:var(--gold2)}
+.finish.on i{border-color:var(--gold);transform:scale(1.08)}
+.rot-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.chip-btn{padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;
+  color:var(--gold2);font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;transition:all .25s;min-height:46px}
+.chip-btn:hover{border-color:var(--gold);background:rgba(201,163,92,.1)}
+.spec-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px;max-width:540px}
+.spec{border-top:1px solid var(--line);padding-top:14px}
+.spec b{font-family:var(--serif);font-size:30px;font-weight:400;color:var(--gold2);display:block;line-height:1.1}
+.spec>span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);font-weight:700}
+
+/* ---------- notes explorer ---------- */
+#notes{background:var(--bg2);border-block:1px solid var(--line-soft)}
+.notes-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.ntab{padding:13px 26px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);
+  font-weight:800;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;transition:all .3s;min-height:48px}
+.ntab:hover{color:var(--gold2)}
+.ntab.on{background:linear-gradient(135deg,#dcbc7d,#b98f45);color:#171208;border-color:transparent}
+.notes-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:880px){.notes-grid{grid-template-columns:1fr}}
+.note-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.note-card{text-align:left;border:1px solid var(--line-soft);background:var(--panel);border-radius:20px;
+  padding:22px 20px;color:var(--cream);transition:border-color .3s,transform .3s,background .3s;min-height:118px}
+.note-card:hover{transform:translateY(-3px);border-color:var(--line)}
+.note-card.on{border-color:var(--gold);background:var(--panel2)}
+.note-card .n-ico{font-family:var(--italic);font-style:italic;font-size:26px;color:var(--gold);line-height:1}
+.note-card h3{font-size:21px;margin:10px 0 4px}
+.note-card p{font-size:13px;color:var(--faint)}
+.note-detail{border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,40px);
+  background:linear-gradient(160deg,var(--panel2),var(--panel));position:sticky;top:96px}
+@media(max-width:880px){.note-detail{position:static}}
+.note-detail h3{font-size:clamp(30px,4vw,42px);margin:10px 0 10px}
+.note-detail p{color:var(--muted)}
+.meter{margin-top:22px}
+.meter label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--faint);font-weight:800;margin-bottom:8px}
+.meter label b{color:var(--gold2)}
+.meter .track{height:5px;border-radius:99px;background:rgba(243,234,217,.1);overflow:hidden}
+.meter .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-dim),var(--gold2));
+  width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- collection ---------- */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:38px}
+.fbtn{padding:12px 24px;border-radius:999px;border:1px solid var(--line-soft);background:transparent;
+  color:var(--muted);font-weight:800;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;transition:all .3s;min-height:46px}
+.fbtn:hover{color:var(--gold2);border-color:var(--line)}
+.fbtn.on{background:var(--cream);color:#171208;border-color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line-soft);border-radius:26px;overflow:hidden;background:var(--panel);
+  transition:border-color .35s,opacity .45s,transform .45s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--line)}
+.card.hide{display:none}
+.card-media{position:relative;aspect-ratio:4/3.4;overflow:hidden}
+.card-media img{width:100%;height:100%;object-fit:cover;object-position:center 38%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-media img{transform:scale(1.07)}
+.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,9,8,.55))}
+.card-badge{position:absolute;top:16px;left:16px;z-index:2;font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  font-weight:800;color:#171208;background:linear-gradient(135deg,#e8d5ae,#c9a35c);padding:7px 13px;border-radius:999px}
+.card-fam{position:absolute;bottom:16px;left:18px;z-index:2;font-size:10.5px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold2);font-weight:800}
+.card-body{padding:24px 24px 26px}
+.card-body h3{font-size:27px}
+.card-notes{font-family:var(--italic);font-style:italic;font-size:17.5px;color:var(--muted);margin:6px 0 4px}
+.card-desc{font-size:14px;color:var(--faint);min-height:44px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:25px;color:var(--gold2)}
+.price small{font-family:var(--sans);font-size:11px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase;display:block}
+.card-actions{display:flex;gap:9px}
+.qv-btn{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--gold2);
+  font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;min-height:46px;transition:all .25s}
+.qv-btn:hover{border-color:var(--gold);background:rgba(201,163,92,.1)}
+.add-btn{padding:12px 20px;border-radius:999px;border:none;background:linear-gradient(135deg,#dcbc7d,#b98f45);
+  color:#171208;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;min-height:46px;transition:transform .25s}
+.add-btn:hover{transform:translateY(-2px)}
+</style>
+</head>
+<body>
+<style>
+/* ---------- quiz ---------- */
+#finder{background:radial-gradient(ellipse 75% 65% at 50% 110%,#241b0f,var(--bg) 70%);border-block:1px solid var(--line-soft)}
+.quiz-box{max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:30px;
+  background:linear-gradient(165deg,var(--panel2),var(--panel));padding:clamp(28px,5vw,52px)}
+.quiz-prog{display:flex;gap:8px;margin-bottom:30px}
+.quiz-prog i{flex:1;height:4px;border-radius:99px;background:rgba(243,234,217,.12);overflow:hidden;position:relative}
+.quiz-prog i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.quiz-prog i.done::after{transform:scaleX(1)}
+.quiz-q{font-size:clamp(27px,4.4vw,40px);margin-bottom:8px}
+.quiz-sub{color:var(--muted);margin-bottom:28px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.quiz-opts{grid-template-columns:1fr}}
+.qopt{text-align:left;border:1px solid var(--line-soft);background:rgba(10,9,8,.35);border-radius:18px;
+  padding:20px 22px;color:var(--cream);transition:all .3s;min-height:76px}
+.qopt:hover{border-color:var(--gold);transform:translateY(-2px)}
+.qopt b{font-family:var(--serif);font-weight:400;font-size:20px;display:block}
+.qopt span{font-size:13.5px;color:var(--faint)}
+.quiz-result{text-align:center}
+.quiz-result img{width:190px;height:190px;object-fit:cover;object-position:center 35%;border-radius:50%;
+  margin:0 auto 24px;border:2px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.quiz-result h3{font-size:clamp(34px,5vw,50px);margin:10px 0 8px}
+.quiz-result p{color:var(--muted);max-width:520px;margin:0 auto}
+.quiz-result .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+
+/* ---------- reviews ---------- */
+.rev-box{max-width:880px;margin:0 auto;text-align:center;position:relative;padding:0 8px}
+.rev-stars{color:var(--gold);letter-spacing:.5em;font-size:17px}
+.rev-quote{font-family:var(--italic);font-style:italic;font-size:clamp(26px,4.4vw,42px);line-height:1.3;
+  margin:26px 0 22px;min-height:150px;display:flex;align-items:center;justify-content:center}
+.rev-who{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.rev-who b{color:var(--gold2)}
+.rev-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:34px}
+.rev-arrow{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--gold2);font-size:19px;transition:all .25s}
+.rev-arrow:hover{border-color:var(--gold);background:rgba(201,163,92,.1)}
+.rev-dots{display:flex;gap:9px}
+.rev-dots button{width:34px;height:34px;border:none;background:none;display:grid;place-items:center}
+.rev-dots i{width:8px;height:8px;border-radius:99px;background:rgba(243,234,217,.25);transition:all .35s;display:block}
+.rev-dots button.on i{width:28px;background:var(--gold)}
+.fade-swap{transition:opacity .45s,transform .45s}
+.fade-swap.out{opacity:0;transform:translateY(12px)}
+
+/* ---------- faq + booking ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:start}
+@media(max-width:920px){.split{grid-template-columns:1fr}}
+.faq-item{border-bottom:1px solid var(--line-soft)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;
+  background:none;border:none;color:var(--cream);padding:24px 2px;font-family:var(--serif);font-size:21px;min-height:56px}
+.faq-q .fx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;
+  place-items:center;color:var(--gold);font-family:var(--sans);font-size:19px;transition:transform .4s,background .3s}
+.faq-item.open .fx{transform:rotate(45deg);background:rgba(201,163,92,.14)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
+.faq-a p{color:var(--muted);padding:0 2px 26px;max-width:560px}
+.book-card{border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4.5vw,44px);
+  background:linear-gradient(165deg,var(--panel2),var(--panel))}
+.book-card h3{font-size:31px;margin:10px 0 8px}
+.book-card>p{color:var(--muted);font-size:15px;margin-bottom:26px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--faint);font-weight:800;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:rgba(10,9,8,.5);border:1px solid var(--line-soft);
+  border-radius:14px;padding:15px 17px;color:var(--cream);font-family:inherit;font-size:16px;min-height:52px;
+  transition:border-color .25s;appearance:none}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.field .err{display:none;color:#e08a7a;font-size:13px;margin-top:6px}
+.field.bad input,.field.bad select{border-color:#b3553f}
+.field.bad .err{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.frow{grid-template-columns:1fr}}
+.success-box{text-align:center;padding:20px 6px}
+.success-box .ring{width:78px;height:78px;border-radius:50%;border:1.5px solid var(--gold);margin:0 auto 22px;
+  display:grid;place-items:center;color:var(--gold);font-size:32px;background:rgba(201,163,92,.08)}
+.success-box h3{font-size:30px;margin-bottom:10px}
+.success-box p{color:var(--muted)}
+.ref-chip{display:inline-block;margin-top:18px;border:1px dashed var(--gold-dim);border-radius:999px;
+  padding:10px 22px;font-weight:800;letter-spacing:.2em;color:var(--gold2);font-size:14px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:76px 0 130px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+@media(max-width:920px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid h4{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.foot-grid a{display:block;color:var(--muted);text-decoration:none;padding:7px 0;font-size:15px;transition:color .25s}
+.foot-grid a:hover{color:var(--gold2)}
+.foot-brand p{color:var(--muted);max-width:320px;margin-top:16px;font-size:15px}
+.foot-base{margin-top:56px;padding-top:28px;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--faint);font-size:13.5px}
+.foot-base b{color:var(--muted)}
+
+/* ---------- drawer / modal / overlay ---------- */
+#overlay{position:fixed;inset:0;background:rgba(5,4,3,.72);backdrop-filter:blur(5px);z-index:110;
+  opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#overlay.on{opacity:1;visibility:visible}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);z-index:120;background:#14110d;
+  border-left:1px solid var(--line);transform:translateX(105%);transition:transform .55s cubic-bezier(.75,0,.2,1);
+  display:flex;flex-direction:column}
+#drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:24px 26px;border-bottom:1px solid var(--line-soft)}
+.drawer-head h3{font-size:25px}
+.drawer-head h3 span{color:var(--gold);font-size:17px}
+.x-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-soft);background:transparent;
+  color:var(--cream);font-size:18px;transition:all .25s;flex:none}
+.x-btn:hover{border-color:var(--gold);color:var(--gold2);transform:rotate(90deg)}
+.drawer-body{flex:1;overflow-y:auto;padding:22px 26px}
+.ship-note{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.ship-note b{color:var(--gold2)}
+.ship-track{height:5px;border-radius:99px;background:rgba(243,234,217,.1);overflow:hidden;margin-bottom:24px}
+.ship-track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold2));
+  border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.cart-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-soft)}
+.cart-item img{width:74px;height:88px;object-fit:cover;object-position:center 35%;border-radius:14px;border:1px solid var(--line-soft)}
+.ci-info{flex:1;min-width:0}
+.ci-info h4{font-family:var(--serif);font-weight:400;font-size:19px}
+.ci-info .ci-meta{font-size:12.5px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+.ci-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:38px;height:38px;background:none;border:none;color:var(--gold2);font-size:17px}
+.qty button:hover{background:rgba(201,163,92,.14)}
+.qty b{min-width:30px;text-align:center;font-size:15px}
+.ci-price{font-family:var(--serif);font-size:19px;color:var(--gold2)}
+.ci-remove{background:none;border:none;color:var(--faint);font-size:12.5px;text-decoration:underline;
+  padding:8px 0;min-height:36px}
+.ci-remove:hover{color:#e08a7a}
+.cart-empty{text-align:center;padding:56px 10px;color:var(--muted)}
+.cart-empty .big{font-family:var(--italic);font-style:italic;font-size:30px;color:var(--gold2);margin-bottom:10px}
+.drawer-foot{border-top:1px solid var(--line);padding:22px 26px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.tot-row{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);padding:4px 0}
+.tot-row.grand{font-size:19px;color:var(--cream);border-top:1px solid var(--line-soft);margin-top:10px;padding-top:14px}
+.tot-row.grand b{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--gold2)}
+.drawer-foot .btn{width:100%;margin-top:16px}
+.demo-note{font-size:12.5px;color:var(--faint);text-align:center;margin-top:12px}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
+.pay-opt{border:1px solid var(--line-soft);border-radius:16px;padding:16px;text-align:left;background:rgba(10,9,8,.4);
+  color:var(--cream);transition:all .25s;min-height:72px}
+.pay-opt b{display:block;font-size:15.5px}
+.pay-opt span{font-size:12.5px;color:var(--faint)}
+.pay-opt.on{border-color:var(--gold);background:rgba(201,163,92,.1)}
+.back-link{background:none;border:none;color:var(--muted);font-size:13.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:10px 0;min-height:40px}
+.back-link:hover{color:var(--gold2)}
+
+#modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:18px;
+  opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#modal.on{opacity:1;visibility:visible}
+.modal-card{width:min(880px,100%);max-height:92svh;overflow-y:auto;background:#15120e;border:1px solid var(--line);
+  border-radius:28px;display:grid;grid-template-columns:1fr 1.1fr;transform:translateY(26px) scale(.98);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#modal.on .modal-card{transform:none}
+@media(max-width:760px){.modal-card{grid-template-columns:1fr}}
+.modal-media{position:relative;min-height:340px}
+.modal-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 36%}
+@media(max-width:760px){.modal-media{min-height:280px}}
+.modal-body{padding:clamp(26px,4vw,42px);position:relative}
+.modal-body .x-btn{position:absolute;top:18px;right:18px}
+.modal-body h3{font-size:clamp(32px,4.5vw,44px);margin:10px 0 6px;padding-right:52px}
+.modal-body .m-notes{font-family:var(--italic);font-style:italic;font-size:19px;color:var(--gold2)}
+.modal-body .m-desc{color:var(--muted);margin:14px 0 22px;font-size:15.5px}
+.size-row{display:flex;gap:11px;margin-bottom:22px}
+.size-btn{flex:1;border:1px solid var(--line-soft);background:transparent;border-radius:16px;padding:15px 10px;
+  color:var(--muted);transition:all .25s;min-height:66px}
+.size-btn b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--cream)}
+.size-btn span{font-size:13px}
+.size-btn.on{border-color:var(--gold);background:rgba(201,163,92,.1);color:var(--gold2)}
+.m-buy{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.m-buy .btn{flex:1}
+.m-perks{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line-soft);
+  font-size:12.5px;color:var(--faint);letter-spacing:.06em}
+.m-perks b{color:var(--gold);font-weight:800}
+
+/* ---------- sticky bar / toast / wa ---------- */
+#buyBar{position:fixed;left:12px;right:12px;z-index:80;display:none;align-items:center;gap:14px;
+  background:rgba(18,15,11,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;
+  padding:12px 14px calc(12px);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  box-shadow:0 22px 50px rgba(0,0,0,.5)}
+#buyBar.show{transform:none;visibility:visible}
+#buyBar img{width:46px;height:52px;object-fit:cover;object-position:center 35%;border-radius:11px}
+#buyBar .bb-info{flex:1;min-width:0}
+#buyBar .bb-info b{font-family:var(--serif);font-weight:400;font-size:17px;display:block;line-height:1.2}
+#buyBar .bb-info span{font-size:13px;color:var(--gold2);font-weight:700}
+@media(max-width:760px){#buyBar{display:flex}}
+#waFloat{position:fixed;right:22px;z-index:80;width:58px;height:58px;border-radius:50%;
+  background:#1faa55;display:grid;place-items:center;box-shadow:0 16px 38px rgba(0,0,0,.45);
+  bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transition:transform .3s}
+#waFloat:hover{transform:translateY(-3px) scale(1.05)}
+#waFloat svg{width:29px;height:29px;fill:#fff}
+@media(max-width:760px){#waFloat{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:16px;width:52px;height:52px}}
+#toast{position:fixed;left:50%;bottom:calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,90px);z-index:160;background:#1e1a13;border:1px solid var(--gold);color:var(--cream);
+  padding:15px 26px;border-radius:999px;font-weight:700;font-size:14.5px;box-shadow:0 20px 46px rgba(0,0,0,.55);
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .35s,visibility .35s;max-width:92vw;text-align:center;pointer-events:none;opacity:0;visibility:hidden}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+#toast b{color:var(--gold2)}
+@media(max-width:760px){#toast{bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<div id="loader" aria-hidden="true">
+  <div class="l-word">NO<span>I</span>R</div>
+  <div class="l-bar"><i id="loadFill"></i></div>
+  <div class="l-pct" id="loadPct">COMPOSING · 0%</div>
+</div>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top">NO<span>I</span>R</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#stage">The Bottle</a>
+      <a href="#notes">Notes</a>
+      <a href="#collection">Collection</a>
+      <a href="#finder">Fragrance Finder</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn ghost small nav-book" href="#book">Book a consultation</a>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+        <span id="cartCount">0</span>
+      </button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header id="heroPin">
+  <div class="hero-sticky" id="top">
+    <div class="hero-media" id="heroMedia">
+      <img src="assets/hero.jpg" srcset="assets/hero-sm.jpg 900w, assets/hero.jpg 1440w" sizes="100vw"
+           alt="NOIR Absolu perfume bottle — matte black glass with a polished gold cap against a gold disc">
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero.jpg"
+             aria-label="NOIR Absolu bottle slowly rotating on a pedestal against a gold disc">
+        <source src="assets/turntable.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-halo" aria-hidden="true"></div>
+    <div class="hero-mist m1" aria-hidden="true"></div>
+    <div class="hero-mist m2" aria-hidden="true"></div>
+    <div class="hero-sheen" aria-hidden="true"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <img class="ing ing-oud" data-depth="26" src="assets/oud.webp" alt="" aria-hidden="true">
+    <img class="ing ing-rose" data-depth="-34" src="assets/rose.webp" alt="" aria-hidden="true">
+    <img class="ing ing-amber" data-depth="18" src="assets/amber.webp" alt="" aria-hidden="true">
+    <div class="hero-grain" aria-hidden="true"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="hud tl">Maison de Parfum<br><b>Est. MMXXVI</b></div>
+    <div class="hud tr">Small-batch extrait<br><b>Batch Nº 07 / 300</b></div>
+    <div class="hud bl">Oud · Amber · Smoked Vanilla</div>
+    <div class="hud br">Extrait de parfum<br><b>28% concentration</b></div>
+    <div class="hero-title" aria-label="NOIR">
+      <span class="half l" id="titleL">NO</span><span class="half r" id="titleR">IR</span>
+    </div>
+    <div class="hero-sub" id="heroSub">
+      <div class="it">worn after dark, remembered by morning</div>
+      <div class="sm">The Absolu Collection</div>
+    </div>
+    <div class="hero-panel" id="heroPanel">
+      <div class="eyebrow">Signature · Nº 01</div>
+      <h2>NOIR <em>Absolu</em></h2>
+      <p>Assam oud folded into amber and smoked vanilla. One spray at dusk is still on your collar at breakfast — that is the whole brief.</p>
+      <div class="hero-cta">
+        <button class="btn" data-add="absolu">Add to cart</button>
+        <a class="btn ghost" href="#collection">Explore the collection</a>
+        <div class="hero-price">₹6,499<small>100 ml · Extrait</small></div>
+      </div>
+    </div>
+    <div class="scroll-cue" id="scrollCue">Scroll<i></i></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
+<section class="section" id="stage">
+  <div class="wrap stage-grid">
+    <div class="stage-box rv" id="stageBox">
+      <canvas id="spin" role="img" aria-label="NOIR Absolu bottle — drag to turn it through a full 360 degrees"></canvas>
+      <canvas id="spinB" aria-hidden="true"></canvas>
+      <canvas id="gl" aria-label="Interactive 3D model of the NOIR perfume bottle. Drag to rotate."></canvas>
+      <div class="stage-tag" id="stageTag">360° turntable · Drag to rotate</div>
+      <div id="glStatus"></div>
+      <div class="stage-hint">Drag to turn · <span id="rotReadout">32°</span></div>
+    </div>
+    <div class="stage-copy">
+      <div class="eyebrow rv">The object</div>
+      <h2 class="rv d1">Hold it. Turn it.<br><em>Choose its finish.</em></h2>
+      <p class="rv d2">The Absolu flacon is weighted black glass with a solid brass cap — modelled and rendered in-house, then placed here as a live 3D object. Spin it, and try the cap in four finishes before you commit.</p>
+      <div class="finish-row" id="finishRow" role="group" aria-label="Cap finish">
+        <button class="finish on" data-finish="gold" data-hex="#d8b26a"><i style="background:linear-gradient(135deg,#f0dcab,#b98f45)"></i>Champagne gold</button>
+        <button class="finish" data-finish="rose" data-hex="#d99a82"><i style="background:linear-gradient(135deg,#f3c6ae,#b0705a)"></i>Rose copper</button>
+        <button class="finish" data-finish="silver" data-hex="#cfd2d6"><i style="background:linear-gradient(135deg,#f2f3f5,#9aa0a8)"></i>Polished silver</button>
+        <button class="finish" data-finish="onyx" data-hex="#2b2b2e"><i style="background:linear-gradient(135deg,#55565c,#17181a)"></i>Black onyx</button>
+      </div>
+      <div class="rot-row">
+        <button class="chip-btn" id="rotL">← Rotate left</button>
+        <button class="chip-btn" id="rotR">Rotate right →</button>
+        <button class="chip-btn" id="rotReset">Reset view</button>
+        <button class="btn small" data-add="absolu">Add Absolu — ₹6,499</button>
+      </div>
+      <div class="spec-row rv d3">
+        <div class="spec"><b><span data-count="12">0</span> hrs</b><span>Wear on skin</span></div>
+        <div class="spec"><b><span data-count="28">0</span>%</b><span>Parfum oils</span></div>
+        <div class="spec"><b><span data-count="300">0</span></b><span>Bottles per batch</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="notes">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Inside Absolu</div>
+      <h2>A fragrance in <em>three acts</em></h2>
+      <p>Every NOIR extrait is built like a story — a bright opening, a heart that holds the room, and a base that stays on fabric for days. Tap a note to inspect it.</p>
+    </div>
+    <div class="notes-tabs" id="notesTabs" role="tablist">
+      <button class="ntab on" data-layer="top">Act I · Top notes</button>
+      <button class="ntab" data-layer="heart">Act II · Heart notes</button>
+      <button class="ntab" data-layer="base">Act III · Base notes</button>
+    </div>
+    <div class="notes-grid">
+      <div class="note-cards rv" id="noteCards"></div>
+      <div class="note-detail rv d1" id="noteDetail"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="collection">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">The collection</div>
+      <h2>Six extraits, <em>one signature</em></h2>
+      <p>Filter by family, open a quick view for sizes and notes, or add straight to your cart. Every order ships with a 2 ml discovery vial of the same scent — try the vial first, keep the bottle sealed if it is not for you.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="fbtn on" data-filter="all">All six</button>
+      <button class="fbtn" data-filter="woody">Woody</button>
+      <button class="fbtn" data-filter="oriental">Oriental</button>
+      <button class="fbtn" data-filter="fresh">Fresh</button>
+      <button class="fbtn" data-filter="gourmand">Gourmand</button>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="finder">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-inline:auto;text-align:center">
+      <div class="eyebrow">Fragrance finder</div>
+      <h2>Three questions.<br><em>Your signature.</em></h2>
+      <p style="margin-inline:auto">Answer honestly — the finder reads mood, moment and appetite, then matches you to one of the six.</p>
+    </div>
+    <div class="quiz-box rv" id="quizBox"></div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-inline:auto;text-align:center">
+      <div class="eyebrow">Worn &amp; reported</div>
+      <h2>What the night <em>said back</em></h2>
+    </div>
+    <div class="rev-box rv">
+      <div class="rev-stars" aria-label="Five star rating">★★★★★</div>
+      <div class="fade-swap" id="revSwap">
+        <p class="rev-quote" id="revQuote"></p>
+        <div class="rev-who" id="revWho"></div>
+      </div>
+      <div class="rev-nav">
+        <button class="rev-arrow" id="revPrev" aria-label="Previous review">←</button>
+        <div class="rev-dots" id="revDots"></div>
+        <button class="rev-arrow" id="revNext" aria-label="Next review">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="background:var(--bg2);border-top:1px solid var(--line-soft)">
+  <div class="wrap split">
+    <div>
+      <div class="sec-head rv" style="margin-bottom:28px">
+        <div class="eyebrow">Questions</div>
+        <h2>Before you <em>spray</em></h2>
+      </div>
+      <div id="faqList" class="rv"></div>
+    </div>
+    <div class="book-card rv d1" id="book">
+      <div id="bookInner">
+        <div class="eyebrow">Private consultation</div>
+        <h3>Book a scent sitting</h3>
+        <p>Thirty minutes with our perfumer's desk — by phone or video. We map what you already wear and shortlist two extraits before you spend a rupee.</p>
+        <form id="bookForm" novalidate>
+          <div class="frow">
+            <div class="field" data-f="name"><label for="bkName">Your name</label>
+              <input id="bkName" type="text" placeholder="e.g. Aarav Mehta" autocomplete="name">
+              <span class="err">Please tell us your name.</span></div>
+            <div class="field" data-f="phone"><label for="bkPhone">Phone / WhatsApp</label>
+              <input id="bkPhone" type="tel" placeholder="10-digit mobile" autocomplete="tel">
+              <span class="err">Enter a valid 10-digit mobile number.</span></div>
+          </div>
+          <div class="frow">
+            <div class="field" data-f="date"><label for="bkDate">Preferred date</label>
+              <input id="bkDate" type="date"><span class="err">Pick a date from today onwards.</span></div>
+            <div class="field" data-f="slot"><label for="bkSlot">Time slot</label>
+              <select id="bkSlot">
+                <option value="">Choose a slot</option>
+                <option>Morning · 10 AM – 12 PM</option>
+                <option>Afternoon · 2 – 5 PM</option>
+                <option>Evening · 6 – 9 PM</option>
+              </select><span class="err">Choose a time slot.</span></div>
+          </div>
+          <div class="field"><label for="bkNote">What do you wear now? (optional)</label>
+            <textarea id="bkNote" placeholder="Current fragrance, occasions, anything you dislike…"></textarea></div>
+          <button class="btn" type="submit" style="width:100%">Request my consultation</button>
+          <p class="demo-note">Demo form on a sample website — nothing is sent or stored.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">NO<span>I</span>R</a>
+        <p>A maison of small-batch extraits — oud, amber and smoked woods, composed for Indian evenings and long nights.</p>
+        <p style="margin-top:20px"><a class="btn ghost small" href="https://wa.me/919211226933?text=Hello%2C%20I%20saw%20the%20NOIR%20sample%20website%20and%20want%20a%20website%20like%20this%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+      </div>
+      <div><h4>Explore</h4>
+        <a href="#stage">The Bottle in 3D</a><a href="#notes">Fragrance Notes</a>
+        <a href="#collection">The Collection</a><a href="#finder">Fragrance Finder</a></div>
+      <div><h4>The House</h4>
+        <a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+        <a href="#book">Book a Consultation</a><a href="#collection">Discovery Vials</a></div>
+      <div><h4>Reach us</h4>
+        <a href="https://wa.me/919211226933" target="_blank" rel="noopener">WhatsApp · +91 92112 26933</a>
+        <a href="#book">Perfumer's desk</a>
+        <a href="#top">Back to top ↑</a></div>
+    </div>
+    <div class="foot-base">
+      <span><b>NOIR</b> is a sample concept website by <b>Horizon Web Studio</b> — products, prices and reviews are illustrative.</span>
+      <span>Growth-plan showcase · 3D bottle modelled in Blender</span>
+    </div>
+  </div>
+</footer>
+
+<div id="overlay"></div>
+
+<aside id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><h3 id="drawerTitle">Your cart <span id="drawerCount"></span></h3>
+    <button class="x-btn" id="drawerClose" aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Product quick view">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<div id="buyBar">
+  <img src="assets/bottle.jpg" alt="">
+  <div class="bb-info"><b>NOIR Absolu</b><span>₹6,499 · 100 ml</span></div>
+  <button class="btn small" data-add="absolu">Add to cart</button>
+</div>
+
+<a id="waFloat" href="https://wa.me/919211226933?text=Hello%2C%20I%20saw%20the%20NOIR%20sample%20website%20and%20want%20a%20website%20like%20this%20for%20my%20business."
+   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.8-1.3-4.4 0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.2-8.5 8.2zm4.6-6.3c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1-2.3-1.1-3.8-2.4-5-4.3-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.4c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.1-.2 3.9 1.1 2.3 2.6 4 4.6 5.3 1.7 1.1 2.4 1.2 3.2 1 .5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<div id="toast" role="status"></div>
+<script src="assets/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
+var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= data ================= */
+var PRODUCTS=[
+ {id:"absolu",name:"NOIR Absolu",fam:"Woody Oriental",tags:["woody","oriental"],badge:"Bestseller",
+  notes:"Assam oud · amber · smoked vanilla",p50:4499,p100:6499,filter:"none",
+  desc:"The signature. Dark oud softened by amber, finishing on vanilla that has met woodsmoke."},
+ {id:"velvet",name:"Velvet Oud",fam:"Woody",tags:["woody"],badge:"",
+  notes:"Rose · oud · suede musk",p50:3999,p100:5799,filter:"hue-rotate(-14deg) saturate(1.15)",
+  desc:"A rose worn with a leather jacket — jammy petals over dry oud and soft suede."},
+ {id:"ambre",name:"Ambre Nuit",fam:"Oriental",tags:["oriental"],badge:"New batch",
+  notes:"Saffron · amber resin · tonka",p50:4299,p100:6199,filter:"sepia(.35) saturate(1.3)",
+  desc:"Golden-hour warmth in a bottle: saffron sparks over molten amber and tonka bean."},
+ {id:"citrus",name:"Citrus Impérial",fam:"Fresh",tags:["fresh"],badge:"",
+  notes:"Bergamot · neroli · white musk",p50:2999,p100:4299,filter:"brightness(1.22) saturate(.85) hue-rotate(8deg)",
+  desc:"The morning counterpart — Calabrian bergamot and neroli over clean white musk."},
+ {id:"santal",name:"Santal Mystique",fam:"Woody",tags:["woody"],badge:"",
+  notes:"Mysore sandalwood · iris · cardamom",p50:3799,p100:5499,filter:"brightness(1.08) sepia(.18)",
+  desc:"Creamy sandalwood with a whisper of iris — quiet, expensive, unmistakably close."},
+ {id:"vanille",name:"Vanille Fumée",fam:"Gourmand",tags:["gourmand","oriental"],badge:"Limited",
+  notes:"Bourbon vanilla · cacao · birch tar",p50:3499,p100:4999,filter:"hue-rotate(10deg) brightness(.94) saturate(1.2)",
+  desc:"Dessert after midnight: bourbon vanilla and cacao with a thread of birch smoke."}
+];
+var byId={}; PRODUCTS.forEach(function(p){byId[p.id]=p});
+
+var NOTES={
+ top:{label:"Act I · The opening · first 15 minutes",items:[
+   {name:"Black Pepper",sub:"Malabar coast",ico:"I",desc:"A dry, electric spark that cuts through the darkness of the oud — the first thing people notice when you walk in.",intensity:82,longevity:34},
+   {name:"Bergamot",sub:"Calabria, Italy",ico:"II",desc:"Cold-pressed citrus peel that lifts the whole composition for the opening quarter hour before the woods take over.",intensity:64,longevity:28},
+   {name:"Cardamom",sub:"Idukki, Kerala",ico:"III",desc:"Green, aromatic warmth — the bridge between the bright opening and the spiced heart that follows.",intensity:71,longevity:45}]},
+ heart:{label:"Act II · The heart · hours one to four",items:[
+   {name:"Assam Oud",sub:"Aged 12 years",ico:"IV",desc:"The soul of Absolu. Real agarwood oil, aged until the barnyard edges round into deep, leathery warmth.",intensity:94,longevity:88},
+   {name:"Turkish Rose",sub:"Isparta harvest",ico:"V",desc:"A dark, jammy rose that keeps the oud human — romance inside the armour.",intensity:76,longevity:72},
+   {name:"Saffron",sub:"Kashmir threads",ico:"VI",desc:"Leathery, golden spice. It is what makes the sillage feel expensive from across a room.",intensity:80,longevity:66}]},
+ base:{label:"Act III · The dry-down · hour four to next morning",items:[
+   {name:"Amber Resin",sub:"Labdanum absolute",ico:"VII",desc:"Molten, honeyed warmth that glues the fragrance to skin and fabric long after midnight.",intensity:88,longevity:96},
+   {name:"Smoked Vanilla",sub:"Madagascar pods",ico:"VIII",desc:"Bourbon vanilla cured over woodsmoke — sweet, but never innocent.",intensity:84,longevity:92},
+   {name:"Sandalwood",sub:"Mysore, Karnataka",ico:"IX",desc:"Creamy, milky wood that smooths every edge in the final hours. The note your collar remembers.",intensity:72,longevity:90}]}
+};
+
+var REVIEWS=[
+ {q:"“Two sprays before a wedding in Jaipur. Three strangers asked what I was wearing — and my sherwani still smelled of it two days later.”",who:"Arjun R. · Jaipur · Wears Absolu"},
+ {q:"“I have worn the same designer scent for a decade. Velvet Oud is the first bottle that made me switch — rose, but grown up.”",who:"Priya S. · Mumbai · Wears Velvet Oud"},
+ {q:"“Ambre Nuit on a winter evening in Delhi is unfair. Warm, golden, and it lasts through dinner, the drive home, everything.”",who:"Kabir M. · New Delhi · Wears Ambre Nuit"},
+ {q:"“The discovery vial sold me. Tried it for a week, kept the sealed bottle, zero regret. This is how perfume should be sold.”",who:"Sana F. · Bengaluru · Wears Santal Mystique"}
+];
+
+var FAQS=[
+ {q:"How long does one spray actually last?",a:"Absolu is a 28% extrait — most wearers report 10–12 hours on skin and days on fabric. Two sprays is the house recommendation; three is a statement."},
+ {q:"What if the scent is not for me?",a:"Every bottle ships with a sealed 2 ml discovery vial of the same fragrance. Wear the vial for a week. If it is not your signature, return the unopened bottle within 14 days for a full refund."},
+ {q:"Is cash on delivery available?",a:"Yes — COD and UPI are both accepted at checkout, with free insured shipping on orders above ₹4,999. Delivery typically takes 3–5 working days across India."},
+ {q:"Are these suitable for Indian summers?",a:"The extraits are composed for evenings and air-conditioned days. For peak summer mornings, Citrus Impérial was built exactly for that — bright, clean and heat-proof."},
+ {q:"Do you offer gifting?",a:"Every order arrives in the black-and-gold NOIR coffret with a handwritten note card. Add your message at checkout and we will leave the price out of the box."}
+];
+
+/* ================= loader ================= */
+var loader=$("#loader"),fill=$("#loadFill"),pct=$("#loadPct"),lp=0;
+var lt=setInterval(function(){lp=Math.min(100,lp+22+Math.random()*22);
+  fill.style.width=lp+"%";pct.textContent="COMPOSING · "+Math.floor(lp)+"%";
+  if(lp>=100){clearInterval(lt);loader.classList.add("done")}},95);
+setTimeout(function(){loader.classList.add("done")},950);
+
+/* ================= nav ================= */
+var nav=$("#nav"),navLinks=$("#navLinks"),menuBtn=$("#menuBtn");
+menuBtn.addEventListener("click",function(){
+  var open=navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded",open?"true":"false");
+});
+$$("a",navLinks).forEach(function(a){a.addEventListener("click",function(){navLinks.classList.remove("open")})});
+
+/* ================= hero scroll ================= */
+var pin=$("#heroPin"),media=$("#heroMedia"),tL=$("#titleL"),tR=$("#titleR"),
+    sub=$("#heroSub"),panel=$("#heroPanel"),cue=$("#scrollCue"),buyBar=$("#buyBar");
+var mouseX=0,mouseY=0,tiltX=0,tiltY=0,ings=$$(".ing");
+var heroQueued=false;
+function queueHero(){
+  if(heroQueued)return;heroQueued=true;
+  requestAnimationFrame(function(){heroQueued=false;heroFrame()});
+}
+window.addEventListener("pointermove",function(e){
+  mouseX=(e.clientX/VW-.5);mouseY=(e.clientY/VH-.5);
+  if(window.scrollY<VH)queueHero();
+},{passive:true});
+window.addEventListener("deviceorientation",function(e){
+  if(e.gamma==null)return;
+  tiltX=Math.max(-.5,Math.min(.5,e.gamma/60));
+  tiltY=Math.max(-.5,Math.min(.5,((e.beta||45)-45)/70));
+  if(window.scrollY<VH)queueHero();
+},{passive:true});
+/* hero turntable video: poster/still beneath, pause offscreen or reduced-motion */
+(function(){
+  var v=$("#heroVideo");if(!v)return;
+  v.addEventListener("error",function(){v.style.display="none"},true);
+  if(reduced){v.removeAttribute("autoplay");v.pause();return}
+  v.playbackRate=0.55;
+  var play=function(){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})};
+  setTimeout(function(){if(v.readyState<2){v.load();play()}},3500);
+  play();
+  new IntersectionObserver(function(en){
+    if(en[0].isIntersecting)play();else v.pause();
+  },{threshold:.04}).observe(v);
+})();
+function clamp01(v){return Math.max(0,Math.min(1,v))}
+var VW=window.innerWidth,VH=window.innerHeight,pinH=pin.offsetHeight;
+window.addEventListener("resize",function(){
+  VW=window.innerWidth;VH=window.innerHeight;pinH=pin.offsetHeight;queueHero();
+},{passive:true});
+function heroFrame(){
+  var r=pin.getBoundingClientRect();
+  var total=pinH-VH;
+  var p=total>0?clamp01(-r.top/total):0;
+  var e=p*p*(3-2*p);
+  var base=VW<701?0.87:1.01;
+  media.style.transform="scale("+(base+e*.3)+") translate("+(mouseX*-14)+"px,"+(mouseY*-10-e*30-(VW<701?26:0))+"px)";
+  tL.style.transform="translateX("+(-e*46)+"vw)";
+  tR.style.transform="translateX("+(e*46)+"vw)";
+  var tOp=1-clamp01((p-.55)/.35);
+  tL.style.opacity=tOp;tR.style.opacity=tOp;
+  sub.style.opacity=1-clamp01(p/.4);
+  sub.style.transform="translateY("+(-e*40)+"px)";
+  panel.style.transform="translateY("+(-e*16)+"px)";
+  var px=mouseX+tiltX,py=mouseY+tiltY;
+  for(var ii=0;ii<ings.length;ii++){
+    var d=+ings[ii].getAttribute("data-depth")||20;
+    ings[ii].style.transform="translate3d("+(px*d)+"px,"+(py*d*.7-e*d*1.6)+"px,0) rotate("+(px*d*.14)+"deg)";
+  }
+  cue.style.opacity=1-clamp01(p/.18);
+  nav.classList.toggle("scrolled",window.scrollY>VH*.72);
+  buyBar.classList.toggle("show",window.scrollY>VH*1.15);
+}
+window.addEventListener("scroll",queueHero,{passive:true});
+heroFrame();
+
+/* ================= gold dust ================= */
+(function(){
+  if(reduced)return;
+  var cv=$("#dust"),ctx=cv.getContext("2d"),W,H,parts=[],running=true;
+  function size(){W=cv.width=cv.offsetWidth*Math.min(devicePixelRatio,1.5);
+    H=cv.height=cv.offsetHeight*Math.min(devicePixelRatio,1.5)}
+  size();window.addEventListener("resize",size);
+  var N=window.innerWidth<700?40:75;
+  for(var i=0;i<N;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.9+.5,
+    s:Math.random()*.00045+.00012,ph:Math.random()*6.28,sw:Math.random()*.0006});
+  new IntersectionObserver(function(en){running=en[0].isIntersecting}).observe(cv);
+  (function loop(t){
+    requestAnimationFrame(loop);
+    if(!running)return;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){var p=parts[i];
+      p.y-=p.s;p.x+=Math.sin(t*.0006+p.ph)*p.sw;
+      if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+      var tw=.35+.65*Math.abs(Math.sin(t*.0011+p.ph));
+      ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r*Math.min(devicePixelRatio,1.5),0,6.29);
+      ctx.fillStyle="rgba(232,197,132,"+(.55*tw)+")";ctx.fill();
+    }
+  })(0);
+})();
+
+/* ================= marquee ================= */
+(function(){
+  var words=["Assam Oud","Amber Resin","Smoked Vanilla","Small Batch","Extrait 28%","Discovery Vial Included","COD + UPI","Free Shipping ₹4,999+"];
+  var html=words.map(function(w){return "<span>"+w+" <b>✦</b></span>"}).join("");
+  $("#mqTrack").innerHTML=html+html;
+})();
+
+/* ================= reveal + counters ================= */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.14});
+$$(".rv").forEach(function(el){io.observe(el)});
+var cio=new IntersectionObserver(function(es){es.forEach(function(en){
+  if(!en.isIntersecting)return;cio.unobserve(en.target);
+  var end=+en.target.getAttribute("data-count"),t0=null;
+  function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1500);
+    en.target.textContent=Math.round(end*(1-Math.pow(1-k,3)));
+    if(k<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+})},{threshold:.6});
+$$("[data-count]").forEach(function(el){cio.observe(el)});
+
+/* ================= notes explorer ================= */
+var noteCards=$("#noteCards"),noteDetail=$("#noteDetail"),curLayer="top";
+function renderNotes(){
+  var layer=NOTES[curLayer];
+  noteCards.innerHTML=layer.items.map(function(n,i){
+    return '<button class="note-card'+(i===0?" on":"")+'" data-note="'+i+'">'+
+      '<div class="n-ico">'+n.ico+'</div><h3>'+n.name+'</h3><p>'+n.sub+'</p></button>';
+  }).join("");
+  showNote(0);
+  $$(".note-card",noteCards).forEach(function(c){
+    c.addEventListener("click",function(){
+      $$(".note-card",noteCards).forEach(function(x){x.classList.remove("on")});
+      c.classList.add("on");showNote(+c.getAttribute("data-note"));
+    });
+  });
+}
+function showNote(i){
+  var n=NOTES[curLayer].items[i];
+  noteDetail.innerHTML='<div class="eyebrow">'+NOTES[curLayer].label+'</div>'+
+    '<h3>'+n.name+'</h3><p>'+n.desc+'</p>'+
+    '<div class="meter"><label>Intensity <b>'+n.intensity+' / 100</b></label>'+
+    '<div class="track"><div class="fill" data-w="'+n.intensity+'"></div></div></div>'+
+    '<div class="meter"><label>Longevity <b>'+n.longevity+' / 100</b></label>'+
+    '<div class="track"><div class="fill" data-w="'+n.longevity+'"></div></div></div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    $$(".fill",noteDetail).forEach(function(f){f.style.width=f.getAttribute("data-w")+"%"});
+  })});
+}
+$$("#notesTabs .ntab").forEach(function(t){
+  t.addEventListener("click",function(){
+    $$("#notesTabs .ntab").forEach(function(x){x.classList.remove("on")});
+    t.classList.add("on");curLayer=t.getAttribute("data-layer");renderNotes();
+  });
+});
+renderNotes();
+
+/* ================= collection ================= */
+var grid=$("#productGrid");
+grid.innerHTML=PRODUCTS.map(function(p){
+  return '<article class="card rv" data-tags="'+p.tags.join(" ")+'">'+
+   '<div class="card-media"><img src="assets/bottle.jpg" alt="'+p.name+' perfume bottle" loading="lazy" style="filter:'+p.filter+'">'+
+   (p.badge?'<span class="card-badge">'+p.badge+'</span>':"")+
+   '<span class="card-fam">'+p.fam+'</span></div>'+
+   '<div class="card-body"><h3>'+p.name+'</h3><div class="card-notes">'+p.notes+'</div>'+
+   '<p class="card-desc">'+p.desc+'</p>'+
+   '<div class="card-foot"><div class="price">'+inr(p.p100)+'<small>100 ml · from '+inr(p.p50)+'</small></div>'+
+   '<div class="card-actions"><button class="qv-btn" data-qv="'+p.id+'">Quick view</button>'+
+   '<button class="add-btn" data-add="'+p.id+'">Add</button></div></div></div></article>';
+}).join("");
+$$(".card",grid).forEach(function(el){io.observe(el)});
+
+$$("#filters .fbtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$("#filters .fbtn").forEach(function(x){x.classList.remove("on")});
+    b.classList.add("on");
+    var f=b.getAttribute("data-filter");
+    $$(".card",grid).forEach(function(c){
+      var show=f==="all"||c.getAttribute("data-tags").split(" ").indexOf(f)>-1;
+      c.classList.toggle("hide",!show);
+      if(show){c.classList.add("in")}
+    });
+  });
+});
+
+/* 3D tilt on cards (fine pointers only) */
+if(window.matchMedia("(pointer:fine)").matches&&!reduced){
+  $$(".card",grid).forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform=""});
+  });
+}
+
+/* ================= toast ================= */
+var toastEl=$("#toast"),toastT=null;
+function toast(html){toastEl.innerHTML=html;toastEl.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("show")},2800)}
+
+/* ================= cart ================= */
+var cart={}; /* key id|size -> qty */
+var drawer=$("#drawer"),overlay=$("#overlay"),modal=$("#modal");
+var drawerBody=$("#drawerBody"),drawerFoot=$("#drawerFoot"),drawerTitle=$("#drawerTitle");
+var FREE_SHIP=4999,SHIP=149,view="cart",payMethod="upi";
+
+function cartCount(){var n=0;for(var k in cart)n+=cart[k];return n}
+function cartSubtotal(){var s=0;for(var k in cart){var a=k.split("|"),p=byId[a[0]];
+  s+=(a[1]==="50"?p.p50:p.p100)*cart[k]}return s}
+function syncBadge(){var n=cartCount(),b=$("#cartCount");
+  b.textContent=n;b.classList.toggle("show",n>0);
+  var dc=$("#drawerCount");
+  if(dc)dc.textContent=n?"· "+n+(n===1?" item":" items"):""}
+function addToCart(id,size,qty,openDrawer){
+  size=size||"100";qty=qty||1;
+  var k=id+"|"+size;cart[k]=(cart[k]||0)+qty;syncBadge();
+  toast("<b>"+byId[id].name+"</b> "+size+" ml added to your cart");
+  if(openDrawer!==false){view="cart";renderDrawer();openDrawerFn()}
+  else if(drawer.classList.contains("on"))renderDrawer();
+}
+function openDrawerFn(){drawer.classList.add("on");overlay.classList.add("on");
+  drawer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+function closeAll(){drawer.classList.remove("on");modal.classList.remove("on");
+  overlay.classList.remove("on");drawer.setAttribute("aria-hidden","true");
+  document.body.style.overflow=""}
+$("#cartBtn").addEventListener("click",function(){view="cart";renderDrawer();openDrawerFn()});
+$("#drawerClose").addEventListener("click",closeAll);
+overlay.addEventListener("click",closeAll);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+modal.addEventListener("click",function(e){if(e.target===modal)closeAll()});
+
+document.addEventListener("click",function(e){
+  var add=e.target.closest?e.target.closest("[data-add]"):null;
+  if(add){addToCart(add.getAttribute("data-add"));return}
+  var qv=e.target.closest?e.target.closest("[data-qv]"):null;
+  if(qv){openQuickView(qv.getAttribute("data-qv"))}
+});
+
+function renderDrawer(){
+  syncBadge();
+  if(view==="checkout"){renderCheckout();return}
+  if(view==="done"){return}
+  drawerTitle.innerHTML='Your cart <span id="drawerCount"></span>';syncBadge();
+  var keys=Object.keys(cart);
+  if(!keys.length){
+    drawerBody.innerHTML='<div class="cart-empty"><div class="big">Your cart is still empty.</div>'+
+      '<p>The night is young — start with the signature.</p>'+
+      '<p style="margin-top:22px"><button class="btn small" id="emptyAdd">Add NOIR Absolu</button></p></div>';
+    drawerFoot.innerHTML='<button class="btn ghost" id="emptyBrowse">Browse the collection</button>';
+    $("#emptyAdd").addEventListener("click",function(){addToCart("absolu","100",1,false);renderDrawer()});
+    $("#emptyBrowse").addEventListener("click",function(){closeAll();
+      document.getElementById("collection").scrollIntoView({behavior:"smooth"})});
+    return;
+  }
+  var sub=cartSubtotal(),ship=sub>=FREE_SHIP?0:SHIP;
+  var pct=Math.min(100,sub/FREE_SHIP*100);
+  var html='<p class="ship-note">'+(ship===0?
+      "<b>Free insured shipping unlocked.</b> Nicely done.":
+      "Add <b>"+inr(FREE_SHIP-sub)+"</b> more for free insured shipping.")+'</p>'+
+    '<div class="ship-track"><i style="width:'+pct+'%"></i></div>';
+  keys.forEach(function(k){
+    var a=k.split("|"),p=byId[a[0]],price=a[1]==="50"?p.p50:p.p100;
+    html+='<div class="cart-item"><img src="assets/bottle.jpg" alt="" style="filter:'+p.filter+'">'+
+      '<div class="ci-info"><h4>'+p.name+'</h4><div class="ci-meta">'+a[1]+' ml · Extrait de parfum</div>'+
+      '<div class="ci-row"><span class="qty"><button data-dec="'+k+'" aria-label="Decrease quantity">−</button>'+
+      '<b>'+cart[k]+'</b><button data-inc="'+k+'" aria-label="Increase quantity">+</button></span>'+
+      '<span class="ci-price">'+inr(price*cart[k])+'</span></div>'+
+      '<button class="ci-remove" data-rem="'+k+'">Remove</button></div></div>';
+  });
+  drawerBody.innerHTML=html;
+  drawerFoot.innerHTML=
+    '<div class="tot-row"><span>Subtotal</span><span>'+inr(sub)+'</span></div>'+
+    '<div class="tot-row"><span>Shipping</span><span>'+(ship===0?"Free":inr(ship))+'</span></div>'+
+    '<div class="tot-row"><span>Discovery vial</span><span>Included</span></div>'+
+    '<div class="tot-row grand"><span>Total</span><b>'+inr(sub+ship)+'</b></div>'+
+    '<button class="btn" id="toCheckout">Proceed to checkout</button>'+
+    '<p class="demo-note">Demo checkout — no payment is taken and nothing is sent.</p>';
+  $$("[data-inc]",drawerBody).forEach(function(b){b.addEventListener("click",function(){
+    cart[b.getAttribute("data-inc")]++;renderDrawer()})});
+  $$("[data-dec]",drawerBody).forEach(function(b){b.addEventListener("click",function(){
+    var k=b.getAttribute("data-dec");cart[k]--;if(cart[k]<=0)delete cart[k];renderDrawer()})});
+  $$("[data-rem]",drawerBody).forEach(function(b){b.addEventListener("click",function(){
+    delete cart[b.getAttribute("data-rem")];renderDrawer();toast("Removed from cart")})});
+  $("#toCheckout").addEventListener("click",function(){view="checkout";renderDrawer()});
+}
+
+function renderCheckout(){
+  drawerTitle.innerHTML="Checkout";
+  var sub=cartSubtotal(),ship=sub>=FREE_SHIP?0:SHIP;
+  drawerBody.innerHTML=
+    '<button class="back-link" id="backCart">← Back to cart</button>'+
+    '<form id="coForm" novalidate>'+
+    '<div class="field" data-f="name"><label for="coName">Full name</label>'+
+    '<input id="coName" type="text" placeholder="e.g. Aarav Mehta" autocomplete="name">'+
+    '<span class="err">Please enter your name.</span></div>'+
+    '<div class="field" data-f="phone"><label for="coPhone">Phone / WhatsApp</label>'+
+    '<input id="coPhone" type="tel" placeholder="10-digit mobile" autocomplete="tel">'+
+    '<span class="err">Enter a valid 10-digit mobile number.</span></div>'+
+    '<div class="field" data-f="addr"><label for="coAddr">Delivery address</label>'+
+    '<textarea id="coAddr" placeholder="House / flat, street, city, PIN code"></textarea>'+
+    '<span class="err">Please enter a delivery address (at least 12 characters).</span></div>'+
+    '<div class="field"><label>Payment method</label><div class="pay-opts">'+
+    '<button type="button" class="pay-opt'+(payMethod==="upi"?" on":"")+'" data-pay="upi"><b>UPI</b><span>GPay · PhonePe · Paytm</span></button>'+
+    '<button type="button" class="pay-opt'+(payMethod==="cod"?" on":"")+'" data-pay="cod"><b>Cash on delivery</b><span>Pay when it arrives</span></button>'+
+    '</div></div></form>';
+  drawerFoot.innerHTML=
+    '<div class="tot-row"><span>Subtotal</span><span>'+inr(sub)+'</span></div>'+
+    '<div class="tot-row"><span>Shipping</span><span>'+(ship===0?"Free":inr(ship))+'</span></div>'+
+    '<div class="tot-row grand"><span>Total</span><b>'+inr(sub+ship)+'</b></div>'+
+    '<button class="btn" id="placeOrder">Place order · '+inr(sub+ship)+'</button>'+
+    '<p class="demo-note">Demo checkout on a sample website — no payment is taken, nothing is sent or stored.</p>';
+  $("#backCart").addEventListener("click",function(){view="cart";renderDrawer()});
+  $$(".pay-opt",drawerBody).forEach(function(b){b.addEventListener("click",function(){
+    payMethod=b.getAttribute("data-pay");
+    $$(".pay-opt",drawerBody).forEach(function(x){x.classList.toggle("on",x===b)})})});
+  $("#placeOrder").addEventListener("click",function(){
+    var ok=true;
+    function check(id,valid){var f=$('[data-f="'+id+'"]',drawerBody);
+      f.classList.toggle("bad",!valid);if(!valid)ok=false}
+    var name=$("#coName").value.trim(),phone=$("#coPhone").value.replace(/\D/g,""),
+        addr=$("#coAddr").value.trim();
+    check("name",name.length>=2);
+    check("phone",/^[6-9]\d{9}$/.test(phone.slice(-10))&&phone.length>=10);
+    check("addr",addr.length>=12);
+    if(!ok){toast("Please fix the highlighted fields");return}
+    var ref="NOIR-"+Math.random().toString(36).slice(2,7).toUpperCase();
+    var total=inr(sub+ship),first=esc(name.split(" ")[0]);
+    cart={};syncBadge();view="done";
+    drawerTitle.innerHTML="Order confirmed";
+    drawerBody.innerHTML='<div class="success-box"><div class="ring">✓</div>'+
+      '<h3>Merci, '+first+'.</h3><p>Your order of <b style="color:var(--gold2)">'+total+'</b> via '+
+      (payMethod==="upi"?"UPI":"cash on delivery")+' is confirmed in this demo. '+
+      'In the live store, a confirmation would arrive on WhatsApp within minutes.</p>'+
+      '<span class="ref-chip">ORDER '+ref+'</span>'+
+      '<p style="margin-top:20px;font-size:13.5px;color:var(--faint)">Sample website — no real order was placed and nothing was sent.</p></div>';
+    drawerFoot.innerHTML='<button class="btn" id="doneClose">Continue exploring</button>';
+    $("#doneClose").addEventListener("click",function(){view="cart";closeAll()});
+  });
+}
+
+/* ================= quick view ================= */
+var qvState={id:null,size:"100",qty:1};
+function openQuickView(id){
+  var p=byId[id];qvState={id:id,size:"100",qty:1};
+  renderQV(p);
+  modal.classList.add("on");overlay.classList.add("on");
+  document.body.style.overflow="hidden";
+}
+function renderQV(p){
+  var price=qvState.size==="50"?p.p50:p.p100;
+  $("#modalCard").innerHTML=
+   '<div class="modal-media"><img src="assets/bottle.jpg" alt="'+p.name+' perfume bottle" style="filter:'+p.filter+'">'+
+   (p.badge?'<span class="card-badge">'+p.badge+'</span>':"")+'</div>'+
+   '<div class="modal-body"><button class="x-btn" id="qvClose" aria-label="Close quick view">✕</button>'+
+   '<div class="eyebrow">'+p.fam+' · Extrait de parfum</div><h3>'+p.name+'</h3>'+
+   '<div class="m-notes">'+p.notes+'</div><p class="m-desc">'+p.desc+
+   ' Composed at 28% concentration in small batches of 300, macerated for six weeks before bottling.</p>'+
+   '<div class="size-row">'+
+   '<button class="size-btn'+(qvState.size==="50"?" on":"")+'" data-size="50"><b>50 ml</b><span>'+inr(p.p50)+'</span></button>'+
+   '<button class="size-btn'+(qvState.size==="100"?" on":"")+'" data-size="100"><b>100 ml</b><span>'+inr(p.p100)+' · best value</span></button></div>'+
+   '<div class="m-buy"><span class="qty"><button id="qvDec" aria-label="Decrease quantity">−</button>'+
+   '<b id="qvQty">'+qvState.qty+'</b><button id="qvInc" aria-label="Increase quantity">+</button></span>'+
+   '<button class="btn" id="qvAdd">Add to cart · '+inr(price*qvState.qty)+'</button></div>'+
+   '<div class="m-perks"><span><b>✓</b> 2 ml discovery vial included</span>'+
+   '<span><b>✓</b> COD + UPI</span><span><b>✓</b> 14-day sealed returns</span></div></div>';
+  $("#qvClose").addEventListener("click",closeAll);
+  $$(".size-btn",$("#modalCard")).forEach(function(b){b.addEventListener("click",function(){
+    qvState.size=b.getAttribute("data-size");renderQV(p)})});
+  $("#qvInc").addEventListener("click",function(){qvState.qty=Math.min(9,qvState.qty+1);renderQV(p)});
+  $("#qvDec").addEventListener("click",function(){qvState.qty=Math.max(1,qvState.qty-1);renderQV(p)});
+  $("#qvAdd").addEventListener("click",function(){
+    var id=qvState.id,size=qvState.size,qty=qvState.qty;
+    closeAll();addToCart(id,size,qty,true)});
+}
+
+/* ================= quiz ================= */
+var QUIZ=[
+ {q:"Pick your hour.",sub:"When do you most want to be unforgettable?",
+  opts:[{b:"Golden hour",s:"Warm light, slow evenings",score:{ambre:3,vanille:2,absolu:1}},
+        {b:"Midnight",s:"The room is already watching",score:{absolu:3,velvet:2}},
+        {b:"First light",s:"Clean slate, sharp start",score:{citrus:3,santal:2}},
+        {b:"After dinner",s:"Dessert, then decisions",score:{vanille:3,ambre:2}}]},
+ {q:"Choose a texture.",sub:"Close your eyes — what does your signature feel like?",
+  opts:[{b:"Polished wood",s:"Dark, smooth, expensive",score:{absolu:2,santal:3,velvet:1}},
+        {b:"Velvet",s:"Soft with intent",score:{velvet:3,vanille:1}},
+        {b:"Warm amber",s:"Molten and golden",score:{ambre:3,absolu:1}},
+        {b:"Crisp linen",s:"Fresh, pressed, precise",score:{citrus:3,santal:1}}]},
+ {q:"How should they remember you?",sub:"You have left the room. What lingers?",
+  opts:[{b:"A trail of oud",s:"They ask who that was",score:{absolu:3,velvet:2}},
+        {b:"Sweet smoke",s:"Warmth they lean into",score:{vanille:3,ambre:1}},
+        {b:"Quiet sandalwood",s:"Only those close enough know",score:{santal:3}},
+        {b:"Bright citrus",s:"Energy that stays in the air",score:{citrus:3,ambre:1}}]}
+];
+var quizBox=$("#quizBox"),qStep=0,qScore={};
+function renderQuiz(){
+  if(qStep>=QUIZ.length){renderQuizResult();return}
+  var q=QUIZ[qStep];
+  quizBox.innerHTML='<div class="quiz-prog">'+QUIZ.map(function(_,i){
+      return '<i class="'+(i<qStep?"done":"")+'"></i>'}).join("")+'</div>'+
+    '<div class="eyebrow">Question '+(qStep+1)+' of '+QUIZ.length+'</div>'+
+    '<h3 class="quiz-q" style="font-family:var(--serif);font-weight:400;margin-top:12px">'+q.q+'</h3>'+
+    '<p class="quiz-sub">'+q.sub+'</p><div class="quiz-opts">'+
+    q.opts.map(function(o,i){return '<button class="qopt" data-opt="'+i+'"><b>'+o.b+'</b><span>'+o.s+'</span></button>'}).join("")+
+    '</div>'+(qStep>0?'<button class="back-link" id="qBack">← Previous question</button>':"");
+  $$(".qopt",quizBox).forEach(function(b){b.addEventListener("click",function(){
+    var sc=q.opts[+b.getAttribute("data-opt")].score;
+    for(var k in sc)qScore[k]=(qScore[k]||0)+sc[k];
+    qStep++;renderQuiz();
+  })});
+  var back=$("#qBack");
+  if(back)back.addEventListener("click",function(){qStep--;qScore={};
+    /* simple restart of scoring from scratch is confusing; recompute by replaying is overkill — reset fully */
+    qStep=0;renderQuiz();toast("Starting the finder again")});
+}
+function renderQuizResult(){
+  var best="absolu",bestV=-1;
+  for(var k in qScore)if(qScore[k]>bestV){bestV=qScore[k];best=k}
+  var p=byId[best];
+  quizBox.innerHTML='<div class="quiz-result">'+
+    '<img src="assets/bottle.jpg" alt="'+p.name+' perfume bottle" style="filter:'+p.filter+'">'+
+    '<div class="eyebrow">Your signature is</div><h3>'+p.name+'</h3>'+
+    '<p><i style="font-family:var(--italic);color:var(--gold2);font-size:19px">'+p.notes+'</i><br>'+p.desc+'</p>'+
+    '<div class="row"><button class="btn" id="qAdd">Add '+p.name+' · '+inr(p.p100)+'</button>'+
+    '<button class="btn ghost" id="qAgain">Retake the finder</button></div></div>';
+  $("#qAdd").addEventListener("click",function(){addToCart(p.id,"100",1,true)});
+  $("#qAgain").addEventListener("click",function(){qStep=0;qScore={};renderQuiz()});
+}
+renderQuiz();
+
+/* ================= reviews ================= */
+var revIdx=0,revTimer=null;
+var revDots=$("#revDots");
+revDots.innerHTML=REVIEWS.map(function(_,i){
+  return '<button data-rev="'+i+'" aria-label="Show review '+(i+1)+'"><i></i></button>'}).join("");
+function showReview(i){
+  revIdx=(i+REVIEWS.length)%REVIEWS.length;
+  var swap=$("#revSwap");swap.classList.add("out");
+  setTimeout(function(){
+    $("#revQuote").textContent=REVIEWS[revIdx].q;
+    $("#revWho").innerHTML="<b>"+REVIEWS[revIdx].who.split("·")[0]+"</b> ·"+REVIEWS[revIdx].who.split("·").slice(1).join("·");
+    swap.classList.remove("out");
+  },reduced?0:380);
+  $$("button",revDots).forEach(function(d,j){d.classList.toggle("on",j===revIdx)});
+}
+function revAuto(){clearInterval(revTimer);
+  if(!reduced)revTimer=setInterval(function(){showReview(revIdx+1)},5600)}
+$("#revQuote").textContent=REVIEWS[0].q;
+$("#revWho").innerHTML="<b>"+REVIEWS[0].who.split("·")[0]+"</b> ·"+REVIEWS[0].who.split("·").slice(1).join("·");
+$$("button",revDots)[0].classList.add("on");
+$("#revPrev").addEventListener("click",function(){showReview(revIdx-1);revAuto()});
+$("#revNext").addEventListener("click",function(){showReview(revIdx+1);revAuto()});
+$$("button",revDots).forEach(function(d){d.addEventListener("click",function(){
+  showReview(+d.getAttribute("data-rev"));revAuto()})});
+revAuto();
+
+/* ================= faq ================= */
+$("#faqList").innerHTML=FAQS.map(function(f,i){
+  return '<div class="faq-item"><button class="faq-q" data-faq="'+i+'" aria-expanded="false">'+
+    '<span>'+f.q+'</span><span class="fx">+</span></button>'+
+    '<div class="faq-a"><p>'+f.a+'</p></div></div>';
+}).join("");
+$$(".faq-q").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var item=btn.parentElement,ans=item.querySelector(".faq-a"),wasOpen=item.classList.contains("open");
+    $$(".faq-item").forEach(function(it){it.classList.remove("open");
+      it.querySelector(".faq-a").style.maxHeight="0";
+      it.querySelector(".faq-q").setAttribute("aria-expanded","false")});
+    if(!wasOpen){item.classList.add("open");ans.style.maxHeight=ans.scrollHeight+"px";
+      btn.setAttribute("aria-expanded","true")}
+  });
+});
+
+/* ================= booking ================= */
+var bookHTML=$("#bookInner").innerHTML;
+function bindBook(){
+var bkDate=$("#bkDate");
+bkDate.min=new Date().toISOString().slice(0,10);
+$("#bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var ok=true;
+  function check(id,valid){var f=$('[data-f="'+id+'"]',this);
+    f.classList.toggle("bad",!valid);if(!valid)ok=false}
+  var name=$("#bkName").value.trim(),phone=$("#bkPhone").value.replace(/\D/g,""),
+      date=bkDate.value,slot=$("#bkSlot").value;
+  check.call(this,"name",name.length>=2);
+  check.call(this,"phone",phone.length>=10&&/^[6-9]\d{9}$/.test(phone.slice(-10)));
+  check.call(this,"date",!!date&&date>=bkDate.min);
+  check.call(this,"slot",!!slot);
+  if(!ok){toast("Please fix the highlighted fields");return}
+  var ref="SITTING-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  var nice=new Date(date+"T00:00:00").toLocaleDateString("en-IN",
+    {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("#bookInner").innerHTML='<div class="success-box"><div class="ring">✓</div>'+
+    '<h3>Your sitting is requested, '+esc(name.split(" ")[0])+'.</h3>'+
+    '<p>'+nice+' · '+slot+'. In the live store, our perfumer\'s desk would confirm on WhatsApp shortly.</p>'+
+    '<span class="ref-chip">'+ref+'</span>'+
+    '<p style="margin-top:20px"><button class="btn ghost small" id="bookAgain">Book another sitting</button></p>'+
+    '<p class="demo-note">Demo form on a sample website — nothing was sent or stored.</p></div>';
+  $("#bookAgain").addEventListener("click",function(){
+    $("#bookInner").innerHTML=bookHTML;bindBook()});
+  toast("<b>Consultation requested</b> · "+ref);
+});
+}
+bindBook();
+
+syncBadge();
+
+/* ================= bottle stage: 360 turntable + verified real-time 3D =================
+   The drag-scrubbed Blender turntable (72 frames, sprite sheets) is the always-working layer.
+   The GLB/WebGL layer only replaces it after a rendered frame is verified
+   non-blank on this device; any failure keeps the 360 viewer. One shared
+   rotation state drives frames, model, buttons and the degree readout. */
+(function(){
+  var canvas=$("#gl"),status=$("#glStatus"),box=$("#stageBox"),
+      spin=$("#spin"),spinB=$("#spinB"),tag=$("#stageTag"),readout=$("#rotReadout");
+  var FRAMES=72,lastDeg=-1;
+  var targetRot=0.55,rot=0.55,vel=0,dragging=false,lastX=0,lastT=0,
+      idleAt=Date.now(),finishHex="#d8b26a",finishName="gold";
+  var glLive=false,glTried=false,model=null,capMats=[],renderer=null,scene=null,camera=null,discRing=null;
+
+  /* Cap finishes are baked into per-finish frame sets (cap masked exactly to
+     its silhouette, shading preserved) — no overlay tint, so no rectangle
+     edge or bleed at any angle. Gold is the original render. */
+  /* Sprite sheets: each finish is two 6x6 sheets of 540x608 cells
+     (a = frames 0-35, b = frames 36-71), drawn to canvas with the same
+     cover-crop the <img> layer used (object-position center 42%). */
+  var CELL_W=540,CELL_H=608,COLS=6;
+  var sheets={},preloaded={},preloadQueue=[],preloading=false;
+  function sheetSrc(finish,half){
+    return "assets/sheet-"+finish+"-"+(half?"b":"a")+".jpg";
+  }
+  /* Sequential idle preload+decode: both sheets ready before a drag, but
+     never a decode burst competing with the drag itself. */
+  function pumpPreload(){
+    if(preloading||!preloadQueue.length)return;
+    preloading=true;
+    var job=preloadQueue.shift(),im=new Image(),done=false;
+    function next(){
+      if(done)return;done=true;preloading=false;
+      if(im.naturalWidth){sheets[job.finish][job.half]=im;drawnA=drawnB=null;showFrame()}
+      setTimeout(pumpPreload,8);
+    }
+    im.onload=next;im.onerror=next;
+    im.src=sheetSrc(job.finish,job.half);
+    if(im.decode)im.decode().then(next,next);
+  }
+  function preloadSet(finish,front){
+    if(preloaded[finish])return;preloaded[finish]=true;
+    if(!sheets[finish])sheets[finish]=[null,null];
+    var list=[{finish:finish,half:0},{finish:finish,half:1}];
+    preloadQueue=front?list.concat(preloadQueue):preloadQueue.concat(list);
+    pumpPreload();
+  }
+  var spinCtx=spin.getContext("2d"),spinBCtx=spinB.getContext("2d");
+  var drawnA=null,drawnB=null,stageW=0,stageH=0,stageDirty=true;
+  if(window.ResizeObserver)new ResizeObserver(function(){stageDirty=true}).observe(box);
+  function sizeStage(){
+    if(!stageDirty&&stageW)return true;
+    var r=box.getBoundingClientRect();
+    if(!r.width||!r.height)return false;
+    stageDirty=false;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+    if(w!==spin.width||h!==spin.height){
+      spin.width=spinB.width=w;spin.height=spinB.height=h;
+      drawnA=drawnB=null;
+    }
+    stageW=r.width;stageH=r.height;
+    return true;
+  }
+  function drawCell(ctx,finish,n){
+    var set=sheets[finish],im=set&&set[n<36?0:1];
+    if(!im||!im.naturalWidth)return false;
+    var dpr=spin.width/stageW;
+    var s=Math.max(stageW/CELL_W,stageH/CELL_H);
+    var dw=CELL_W*s,dh=CELL_H*s;
+    var dx=(stageW-dw)/2,dy=(stageH-dh)*0.42;
+    var cell=n%36;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,stageW,stageH);
+    ctx.drawImage(im,(cell%COLS)*CELL_W,Math.floor(cell/COLS)*CELL_H,
+      CELL_W,CELL_H,dx,dy,dw,dh);
+    return true;
+  }
+  function preloadOthers(){
+    var c=navigator.connection;
+    if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))return;
+    ["rose","silver","onyx"].forEach(function(f,i){
+      setTimeout(function(){preloadSet(f)},2500+i*3500);
+    });
+  }
+  /* Crossfade between neighbouring frames so the 5° frame step reads as
+     continuous rotation instead of visible stepping. */
+  function showFrame(){
+    var pos=(((rot/(Math.PI*2))%1)+1)%1*FRAMES;
+    var i=Math.floor(pos)%FRAMES,frac=pos-Math.floor(pos);
+    if(sizeStage()){
+      var keyA=finishName+":"+i,keyB=finishName+":"+((i+1)%FRAMES);
+      if(keyA!==drawnA&&drawCell(spinCtx,finishName,i))drawnA=keyA;
+      if(keyB!==drawnB&&drawCell(spinBCtx,finishName,(i+1)%FRAMES))drawnB=keyB;
+    }
+    var op=glLive?0:(frac<0.03?0:frac>0.97?1:frac);
+    if(Math.abs(op-(showFrame._op||0))>0.01){showFrame._op=op;spinB.style.opacity=op}
+    var deg=Math.round((((rot*180/Math.PI)%360)+360)%360);
+    if(deg!==lastDeg){
+      lastDeg=deg;
+      readout.textContent=deg+"°";
+      box.setAttribute("data-rotation",deg);
+    }
+  }
+  showFrame();
+
+  var GL_FINISH={
+    gold:{hex:"#d8b26a",rough:0.24},
+    rose:{hex:"#d99a82",rough:0.26},
+    silver:{hex:"#e6e8eb",rough:0.16},
+    onyx:{hex:"#3a3c42",rough:0.3}
+  };
+  function setFinish(name,hex){
+    finishName=name;finishHex=hex;
+    preloadSet(name,true);
+    drawnA=drawnB=null;showFrame();
+    var g=GL_FINISH[name]||GL_FINISH.gold;
+    capMats.forEach(function(m){m.color.set(g.hex);m.roughness=g.rough});
+  }
+  $$("#finishRow .finish").forEach(function(b){
+    var warm=function(){preloadSet(b.getAttribute("data-finish"))};
+    b.addEventListener("pointerenter",warm);
+    b.addEventListener("focus",warm);
+    b.addEventListener("click",function(){
+      $$("#finishRow .finish").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");
+      setFinish(b.getAttribute("data-finish"),b.getAttribute("data-hex"));
+      toast("Cap finish · <b>"+b.textContent.trim()+"</b>");
+    });
+  });
+  $("#rotL").addEventListener("click",function(){targetRot-=Math.PI/3;idleAt=Date.now()});
+  $("#rotR").addEventListener("click",function(){targetRot+=Math.PI/3;idleAt=Date.now()});
+  $("#rotReset").addEventListener("click",function(){
+    targetRot+=((0.55-targetRot)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;
+    idleAt=Date.now();
+  });
+
+  /* drag on the whole stage box: mouse + touch via pointer events.
+     touch-action:pan-y keeps vertical page scroll; horizontal drags turn.
+     Velocity is smoothed (rad/s) so release inertia matches the flick. */
+  var SENS=0.0125;
+  box.addEventListener("pointerdown",function(e){
+    dragging=true;lastX=e.clientX;lastT=performance.now();vel=0;
+    try{box.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  box.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    var evs=e.getCoalescedEvents?e.getCoalescedEvents():null;
+    var dx=0;
+    if(evs&&evs.length){
+      for(var i=0;i<evs.length;i++){dx+=evs[i].clientX-lastX;lastX=evs[i].clientX}
+    }else{dx=e.clientX-lastX;lastX=e.clientX}
+    if(!dx)return;
+    var now=performance.now(),dt=Math.max(1,now-lastT)/1000;lastT=now;
+    targetRot+=dx*SENS;
+    var inst=dx*SENS/dt;
+    vel=vel*0.65+inst*0.35;
+    idleAt=Date.now();
+  });
+  function endDrag(){if(dragging){dragging=false;idleAt=Date.now()}}
+  box.addEventListener("pointerup",endDrag);
+  box.addEventListener("pointercancel",endDrag);
+  box.addEventListener("dragstart",function(e){e.preventDefault()});
+
+  var visible=false;
+  new IntersectionObserver(function(en){
+    visible=en[0].isIntersecting;
+    if(visible){preloadSet(finishName);preloadOthers();initGL()}
+  },{rootMargin:"700px"}).observe(box);
+  setTimeout(function(){initGL()},3500);
+
+  /* dt-based motion: identical feel at 60Hz and 120Hz, no frame-rate
+     dependent damping or inertia decay. */
+  var prevT=performance.now(),t0=prevT;
+  (function loop(now){
+    requestAnimationFrame(loop);
+    var dt=Math.min(0.05,(now-prevT)/1000);prevT=now;
+    if(!visible&&!glLive)return;
+    var t=(now-t0)/1000;
+    if(!dragging){
+      if(Math.abs(vel)>0.02){targetRot+=vel*dt;vel*=Math.exp(-dt*2.4)}
+      else{vel=0;if(!reduced&&Date.now()-idleAt>2400)targetRot+=0.22*dt}
+    }
+    var lambda=dragging?18:9;
+    rot+=(targetRot-rot)*(1-Math.exp(-dt*lambda));
+    if(Math.abs(targetRot-rot)<0.0004)rot=targetRot;
+    showFrame();
+    if(glLive&&renderer&&visible){
+      if(model){model.rotation.y=rot;model.position.y=Math.sin(t*1.15)*0.045}
+      if(discRing)discRing.rotation.z=t*0.05;
+      renderer.render(scene,camera);
+    }
+  })(prevT);
+
+  function glFail(){
+    glLive=false;
+    canvas.classList.remove("live");
+    canvas.style.display="none";
+    spin.classList.remove("gone");
+    spinB.classList.remove("gone");
+    setFinish(finishName,finishHex);
+    tag.textContent="360° turntable · Drag to rotate";
+    status.textContent="";
+  }
+  canvas.addEventListener("webglcontextlost",function(e){
+    e.preventDefault();glFail();
+  });
+
+  function initGL(){
+    if(glTried)return;glTried=true;
+    if(typeof THREE==="undefined"||!THREE.GLTFLoader){glFail();return}
+    try{
+      renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,
+        powerPreference:"high-performance"});
+    }catch(e){glFail();return}
+    if(!renderer.getContext()){glFail();return}
+    try{
+      var glc=renderer.getContext(),dbg=glc.getExtension("WEBGL_debug_renderer_info");
+      var rname=dbg?String(glc.getParameter(dbg.UNMASKED_RENDERER_WEBGL)):"";
+      if(/swiftshader|llvmpipe|software/i.test(rname)){glFail();return}
+    }catch(e){}
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.12;
+    if(THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(34,1,0.1,100);
+    camera.position.set(0,0.35,7.4);camera.lookAt(0,0.1,0);
+    try{
+      var pmrem=new THREE.PMREMGenerator(renderer);
+      scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+    }catch(e){}
+    var key=new THREE.DirectionalLight(0xffe9c4,2.6);key.position.set(3.5,5,4);scene.add(key);
+    var rim=new THREE.DirectionalLight(0xc9a35c,1.8);rim.position.set(-4,2.5,-3.5);scene.add(rim);
+    scene.add(new THREE.AmbientLight(0x40382a,0.9));
+    var disc=new THREE.Mesh(new THREE.CircleGeometry(2.35,64),
+      new THREE.MeshStandardMaterial({color:0x96793f,roughness:0.55,metalness:0.6}));
+    disc.position.set(0.55,0.45,-1.7);scene.add(disc);
+    discRing=new THREE.Mesh(new THREE.TorusGeometry(2.35,0.018,12,90),
+      new THREE.MeshStandardMaterial({color:0xe8d5ae,roughness:0.25,metalness:1}));
+    discRing.position.copy(disc.position);scene.add(discRing);
+    var floor=new THREE.Mesh(new THREE.CircleGeometry(2.6,48),
+      new THREE.MeshStandardMaterial({color:0x0d0b09,roughness:0.32,metalness:0.65}));
+    floor.rotation.x=-Math.PI/2;floor.position.y=-1.62;scene.add(floor);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(1.32,0.02,12,80),
+      new THREE.MeshStandardMaterial({color:0xc9a35c,roughness:0.22,metalness:1}));
+    ring.rotation.x=Math.PI/2;ring.position.y=-1.6;scene.add(ring);
+
+    function resize(){
+      var w=box.clientWidth,h=box.clientHeight;
+      if(!w||!h)return;
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h;
+      camera.position.z=camera.aspect<0.95?8.6:7.4;
+      camera.updateProjectionMatrix();
+    }
+    resize();window.addEventListener("resize",resize);
+
+    var settled=false;
+    setTimeout(function(){if(!settled){settled=true;glFail()}},9000);
+    new THREE.GLTFLoader().load("assets/perfume_bottle.glb",function(gltf){
+      if(settled)return;
+      var m=gltf.scene;
+      var bb=new THREE.Box3().setFromObject(m);
+      var size=new THREE.Vector3(),center=new THREE.Vector3();
+      bb.getSize(size);bb.getCenter(center);
+      var s=3.25/Math.max(size.y,0.001);
+      m.scale.setScalar(s);
+      m.position.set(-center.x*s,-center.y*s+0.05,-center.z*s);
+      var pivot=new THREE.Group();pivot.add(m);scene.add(pivot);
+      model=pivot;
+      pivot.traverse(function(o){
+        if(o.isMesh&&o.material){
+          var isCap=/^cap/i.test(o.name||"");
+          if(isCap){
+            o.material=Array.isArray(o.material)?o.material.map(function(m){return m.clone()}):o.material.clone();
+          }
+          if(/pedestal/i.test(o.name||"")){
+            o.material=new THREE.MeshStandardMaterial({color:0x171310,roughness:0.35,metalness:0.55});
+          }
+          var mats=Array.isArray(o.material)?o.material:[o.material];
+          mats.forEach(function(mt){
+            mt.envMapIntensity=1.15;
+            if(isCap){mt.metalness=1;if(capMats.indexOf(mt)===-1)capMats.push(mt)}
+          });
+        }
+      });
+      setFinish(finishName,finishHex);
+      /* verify a real rendered frame before replacing the 360 layer */
+      model.rotation.y=rot;
+      renderer.render(scene,camera);
+      var ok=false;
+      try{
+        var gl=renderer.getContext(),W=gl.drawingBufferWidth,H=gl.drawingBufferHeight;
+        var px=new Uint8Array(4*24*24);
+        gl.readPixels(Math.floor(W/2)-12,Math.floor(H/2)-12,24,24,gl.RGBA,gl.UNSIGNED_BYTE,px);
+        var lit=0;
+        for(var i=0;i<px.length;i+=4){if(px[i+3]>12&&(px[i]+px[i+1]+px[i+2])>24)lit++}
+        ok=lit>40;
+      }catch(e){ok=false}
+      settled=true;
+      if(!ok){glFail();return}
+      glLive=true;
+      canvas.style.display="";
+      canvas.classList.add("live");
+      spin.classList.add("gone");
+      spinB.classList.add("gone");
+      tag.textContent="Real-time 3D · Drag to rotate";
+      status.textContent="";
+      idleAt=Date.now();
+    },undefined,function(){if(!settled){settled=true;glFail()}});
+  }
+})();
+})();
+</script>
+</body>
+</html>
